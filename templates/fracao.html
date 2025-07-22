@@ -1,0 +1,173 @@
+{% load i18n %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fração</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.2/css/all.css" integrity="sha384-fnmOCqbTlWIlj8LyTjo7mOUStjsKC4pOpQbqyi7RrhN7udi9RwhKkMHpvLbHG9Sr" crossorigin="anonymous">
+
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <!-- Compiled and minified JavaScript -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+
+    <link rel="shortcut icon" type="image/x-icon" href="{% static 'favicon.ico' %}">
+
+    <link rel="stylesheet" href="{% static "polls/css/styleFooterAbsolute.css" %}">
+
+    <link rel="stylesheet" href="{% static "polls/css/gauge.css" %}">
+
+    <!--API MQTT --->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/paho-mqtt/1.0.1/mqttws31.js" type="text/javascript"></script>
+    <script type="text/javascript" src="{% static "polls/js/mqttFracao.js" %}"></script>
+
+    <!--API WEBSOCKET --->
+    <script type="text/javascript" src="{% static "polls/js/socketFracao.js" %}"></script>
+    <style>
+        #loading33{
+        <!-- webkit-animation: rotation infinite linear; -->
+        animation-play-state: paused;
+        }
+
+        @-webkit-keyframes rotationStart {
+            from{
+                transform:rotate(0deg);
+            } to {
+                transform:rotate(359deg);
+            }
+        }
+
+        @-webkit-keyframes rotationStop {{% blocktrans %}
+                animation-play-state: paused;{% endblocktrans %}
+        }
+    </style>
+
+</head>
+        {% include 'nav.html' %}
+
+        {% block content1 %}
+
+        {% endblock %}
+<body>
+
+ <div class="container">
+        <div class="row" >
+            <div class="col s9 m9 l9">
+              <div class="card grey lighten-3" style="border-radius:10px;">
+                <div class="card-content black-text">
+                  <span class="card-title"><a style="color:#616161"><i class="fas fa-building" style="color:#8bc34a;"></i></a> Fração</span>
+                    <table class="centered" >
+                    <tbody>
+                      <tr style="border-bottom: 1px solid rgba(0,0,0,0);">
+                          <td colspan="2">
+                              <span class="material-icons" style="color:#616161;font-size: 12px;" id="light-circle-5">circle</span>  <span id="output-5"></span>
+                          </td>
+
+                          <td>
+                             <span class="material-icons" style="color:#616161;font-size: 12px;" id="light-circle-13">circle</span>  <span id="output-13"></span>
+                          </td>
+                          <td>
+                            <span class="material-icons" style="color:#616161;font-size: 12px;" id="light-circle-9">circle</span>  <span id="output-9"></span>
+                          </td>
+
+                      </tr>
+                      <tr style="border-bottom: 1px solid rgba(0,0,0,0);">
+                        <td>
+                            <div class="gauge">
+                                <div class="gauge__body">
+                                    <div class="gauge__fill"></div>
+                                    <div class="gauge__cover"><span id="output-temp-5"  style="display: inline-block;"> 2ºC </span> <span id="output-temp-5-unid"></span></div>
+                                </div>
+                            <h6><span class="material-icons " style="color:#616161;" style="color:#8bc34a;font-size: 12px;" id="thermostat-5">thermostat</span>Temperatura</h6> </span>
+                            </div>
+                        </td>
+
+                        <td>
+                            <div class="gaugeHum">
+                                <div class="gauge__body">
+                                    <div class="gauge__fill"></div>
+                                    <div class="gauge__cover"><span id="output-hum-5"  style="display: inline-block;"> 2ºF </span> <span id="output-hum-5-unid"></span></div>
+                                </div>
+                            <h6><span class="material-icons " style="color:#616161;" id="water_drop-5">water_drop</span> Humidade</h6></span>
+                            </div>
+                        </td>
+
+                        <td>
+                            <span class="material-icons " style="color:#616161; font-size: 75px;" id="sensor_door-13">sensor_door</span>
+                            <h6>Porta</h6>
+                        </td>
+
+                        <td>
+                            <span class="material-icons " style="color:#616161; font-size: 75px;" id="sensor_window-9">sensor_window</span>
+                            <h6>Janela</h6>
+                        </td>
+
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div class="col s3 m3 l3">
+              <div class="card grey lighten-3" style="border-radius:10px;height:295px;">
+                <div class="card-content black-text">
+                  <span class="card-title"><i class="fas fa-snowflake" style="color:#616161;" id="snowflake-33"></i> U.E. 1 <span class="right"><h6><span class="material-icons" style="color:#616161; font-size:18px;" id="light-circle-33">circle</span> <span id="output-33"></span></h6></span></span>
+
+                    <div class="center">
+                        <div class="center">
+                            <img id="loading33"  src="{% static 'polls/images/img_536784.png' %}" alt="My image" width="{{ 130}}" height="{{ 130 }}" >
+                            <div class="card-action">
+                                <p>
+                                 <label>
+                                     <span id="statusVE1" style="font-size:16px;"></span>
+                                 </label>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+              </div>
+            </div>
+
+
+
+
+        </div>
+
+
+            <script>
+                const gaugeElementTemp5 = document.querySelector(".gauge");
+                function setGaugeValueTemp5(gauge, value){
+                    if(value < 0 || value > 1){
+                        return;
+                    }
+                    gauge.querySelector(".gauge__fill").style.transform = `rotate(${value/2}turn)`;
+                };
+
+                const gaugeElementHum5 = document.querySelector(".gaugeHum");
+                function setGaugeValueHum5(gaugeHum, valueHum){
+                    if(valueHum < 0 || valueHum > 1){
+                        return;
+                    }
+                    gaugeHum.querySelector(".gauge__fill").style.transform = `rotate(${valueHum/2}turn)`;
+                }
+            </script>
+
+
+
+    </div>
+
+
+    {% include 'footer.html' %}
+
+        {% block content2 %}
+
+    {% endblock %}
+</body>
+</html>

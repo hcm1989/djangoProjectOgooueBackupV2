@@ -1,0 +1,23 @@
+#loading39{
+    <!-- webkit-animation: rotation infinite linear; -->
+    animation-play-state: paused;
+}
+
+#loading33{
+    <!-- webkit-animation: rotation infinite linear; -->
+    animation-play-state: paused;
+}
+
+
+#loading34{
+    <!-- webkit-animation: rotation infinite linear; -->
+    animation-play-state: paused;
+}
+
+@-webkit-keyframes rotationStart {
+    from{
+        transform:rotate(0deg);
+    } to {
+        transform:rotate(359deg);
+    }
+}

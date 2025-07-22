@@ -1,0 +1,218 @@
+{% load i18n %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ogooué | Sistema de Informação </title>
+    <meta charset="UTF-8"/>
+    <meta http-equiv="X-UA-Compatible" content="ie=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+
+    <!--API MQTT --->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/paho-mqtt/1.0.1/mqttws31.js" type="text/javascript"></script>
+    <script type="text/javascript" src="{% static "polls/js/mqtt.js" %}"></script>
+
+    <!--API WEBSOCKET --->
+    <script type="text/javascript" src="{% static "polls/js/socket.js" %}"></script>
+
+    <!--<link rel="stylesheet" href="{% static "css/style.css" %}">--->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.2/css/all.css" integrity="sha384-fnmOCqbTlWIlj8LyTjo7mOUStjsKC4pOpQbqyi7RrhN7udi9RwhKkMHpvLbHG9Sr" crossorigin="anonymous">
+
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <!-- Compiled and minified JavaScript -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+
+    <style>
+        #loading39{
+            <!-- webkit-animation: rotation infinite linear; -->
+            animation-play-state: paused;
+         }
+
+        #loading33{
+            <!-- webkit-animation: rotation infinite linear; -->
+            animation-play-state: paused;
+         }
+
+
+        #loading34{
+            <!-- webkit-animation: rotation infinite linear; -->
+            animation-play-state: paused;
+         }
+
+        @-webkit-keyframes rotationStart {
+            from{
+                transform:rotate(0deg);
+            } to {
+                transform:rotate(359deg);
+                }
+        }
+
+        @-webkit-keyframes rotationStop {{% blocktrans %}
+                animation-play-state: paused;{% endblocktrans %}
+        }
+
+    </style>
+
+    <link rel="shortcut icon" type="image/x-icon" href="{% static 'favicon.ico' %}">
+</head>
+<body>
+
+    <nav style="background-color:black">
+            <div class="nav-wrapper">
+                <a href="/" class="brand-logo center">Sistema de Informação</a>
+                 <ul id="nav-mobile" class="right">
+                    <li><a href="/">Home</a></li>
+                 </ul>
+            </div>
+    </nav>
+
+    <div class="container">
+      <div class="row">
+
+        <div class="col s12 m4 l4">
+              <div class="card blue-grey lighten-5">
+                <div class="card-content black-text">
+                    <span class="card-title"><i class="fas fa-snowflake"></i> UTA <span class="right"><h6><span class="material-icons" style="color:#616161; font-size:18px;" id="light-circle-39">circle</span> <span id="output-39"></span></h6></span></span>
+                    <div class="center">
+                        <img id="loading39" src="{% static 'polls/images/img_536784.png' %}" alt="My image" width="{{ 140}}" height="{{ 140 }}" >
+                            <div class="card-action">
+                                <p><a class="waves-effect waves-light btn-small" id="btnMan39" onclick="functionMan39();" style=" margin: 3px 5px; border-radius:5px; width: 110px;">
+                                        <i class="fas fa-power-off"></i>
+                                         Man.<sup id="manName39">Off</sup>
+                                    </a>
+                                    <a class="waves-effect waves-light btn-small" style=" margin: 3px 5px; border-radius:5px; width: 110px;" >
+                                        <i class="fas fa-clock"></i>
+                                        Aut.
+                                    </a>
+
+                                </p>
+                            </div><!--<span id="aviso-39"></span>-->
+                    </div>
+                </div>
+              </div>
+        </div>
+
+        <div class="col s12 m4 l4">
+              <div class="card blue-grey lighten-5">
+                <div class="card-content black-text">
+                  <span class="card-title"><i class="fas fa-snowflake"></i> VE 1 <span class="right"><h6><span class="material-icons" style="color:#616161; font-size:18px;" id="light-circle-33">circle</span> <span id="output-33"></span></h6></span></span>
+                    <div class="center">
+                        <img id="loading33" src="{% static 'polls/images/img_536784.png' %}" alt="My image" width="{{ 140}}" height="{{ 140 }}" >
+                            <div class="card-action">
+                                <p><a class="waves-effect waves-light btn-small" id="btnMan33" onclick="functionMan33();" style=" margin: 3px 5px; border-radius:5px; width: 110px;">
+                                        <i class="fas fa-power-off"></i>
+                                         Man.<sup id="manName33">Off</sup>
+                                    </a>
+                                    <a class="waves-effect waves-light btn-small" style=" margin: 3px 5px; border-radius:5px; width: 110px;" >
+                                        <i class="fas fa-clock"></i>
+                                        Aut.
+                                    </a>
+                                </p>
+                            </div>
+                    </div>
+                </div>
+              </div>
+        </div>
+
+        <div class="col s12 m4 l4">
+              <div class="card blue-grey lighten-5">
+                <div class="card-content black-text">
+                  <span class="card-title"><i class="fas fa-fire"></i> VED P. -1 <span class="right"><h6><span class="material-icons" style="color:#616161; font-size:18px;" id="light-circle-34">circle</span> <span id="output-34"></span></h6></span></span>
+                    <div class="center">
+                        <img id="loading34" src="{% static 'polls/images/img_536784.png' %}" alt="My image" width="{{ 140}}" height="{{ 140 }}" >
+                            <div class="card-action">
+                                <p><a class="waves-effect waves-light btn-small" id="btnMan34" onclick="functionMan34();" style=" margin: 3px 5px; border-radius:5px; width: 110px;" >
+                                    <i class="fas fa-power-off"></i>
+                                        Man.<sup id="manName34">Off</sup>
+                                    </a>
+                                    <a class="waves-effect waves-light btn-small" style=" margin: 3px 5px; border-radius:5px; width: 110px;"  >
+                                        <i class="fas fa-clock"></i>
+                                        Aut.
+                                    </a>
+                                </p>
+                            </div>
+                    </div>
+                </div>
+              </div>
+        </div>
+      </div>
+
+    <div class="row">
+        <div class="col s12 m12 l12">
+          <div class="card blue-grey lighten-5">
+            <div class="card-content black-text">
+              <span class="card-title"><i class="fas fa-building"></i> Informação Fração</span>
+               <p><b>Sensor da Porta:</b> <span class="material-icons" style="color:#616161;font-size: 12px;" id="light-circle-13">circle</span>  <span id="output-13"></span></p>
+               <p><b>Sensor de Temp./Hum. :</b> <span class="material-icons" style="color:#616161;font-size: 12px;" id="light-circle-5">circle</span>  <span id="output-5"></span></p>
+               <p><b>Temperatura :</b> <span id="output-temp-5"  style="display: inline-block;"> 2ºC </span> <span id="output-temp-5-unid"></span></p>
+               <p><b>Humidade :</b> <span id="output-hum-5"  style="display: inline-block;"> 2ºF </span> <span id="output-hum-5-unid"></span></p>
+               <p><b>Janela:</b> <span class="material-icons" style="color:#616161;font-size: 12px;" id="light-circle-9">circle</span>  <span id="output-9"></span></p>
+               <!--<p></p><br>-->
+            </div>
+          </div>
+        </div>
+    </div>
+
+      <div class="row">
+        <div class="col s12 m6 l6">
+          <div class="card blue-grey lighten-5">
+            <div class="card-content black-text">
+              <span class="card-title"><i class="fas fa-fire"></i> Informção Central de Incêndio</span>
+               <p><b>CDI/Botoneira :</b> <span class="material-icons" style="color:#616161;font-size: 12px;" id="light-circle-37">circle</span>  <span id="output-37"></span></p>
+               <p><b>50PPM:</b> <span class="material-icons" style="color:#616161;font-size: 12px;" id="light-circle-11">circle</span>  <span id="output-11"></span></p>
+               <p><b>100PPM:</b> <span class="material-icons" style="color:#616161;font-size: 12px;" id="light-circle-12">circle</span>  <span id="output-12"></span></p></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col s12 m6 l6">
+          <div class="card blue-grey lighten-5">
+            <div class="card-content black-text">
+              <span class="card-title"><i class="fas fa-weight"></i> Informção Consumo De Energia</span>
+               <p>Consumo:N/A</p>
+               <p>Potência Contratada:N/A</p>
+                <p><b>Tensão:</b> <span id="message-simple-voltage"> </span> V</p>
+                <p><b>Frequência:</b> <span id="message-frequency"> </span> Hz</p>
+                <p><b>Corrente:</b> <span id="message-current"> </span> Amp</p>
+                <p><b>Total potência ativa:</b> <span id="message-sum-active-power"> </span> Watts</p>
+                <p><b>Total potência reativa:</b> <span id="message-sum-reactive-power"> </span> VAr</p>
+                <p><b>Total potência aparente:</b> <span id="message-sum-apparent-power"> </span> VoltAmps</p>
+                <p><b>Total fator de potência:</b> <span id="message-sum-power-factor"> </span> </p>
+                <p><b>Potência ativa da fase 1:</b> <span id="message-active-power-phase1"> </span> Watt</p>
+                <p><b>Potência reativa da fase 1:</b> <span id="message-reactive-power-phase1"> Watt</span> V</p>
+                <p><b>Potência aparente da fase 1:</b> <span id="message-apparent-power-phase1"> Watt</span> Hz</p>
+                <p><b>Factor de potência da fase 1:</b> <span id="message-power-factor-phase1"> </span> </p>
+                <p><b>Energia ativa:</b> <span id="message-active-energy"> </span> kWh</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col s12 m12">
+          <div class="card blue-grey lighten-5">
+            <div class="card-content black-text">
+              <span class="card-title"><i class="fas fa-building"></i> Informação Quadro</span>
+               <p><b>Sinalização Fase L1:</b> <span class="material-icons" style="color:#616161;font-size: 12px;" id="light-circle-14">circle</span>  <span id="output-14"></span></p>
+                <p><b>Sinalização Fase L2:</b> <span class="material-icons" style="color:#616161;font-size: 12px;" id="light-circle-15">circle</span>  <span id="output-15"></span></p>
+               <p><b>Sinalização Fase L3:</b>  <span class="material-icons" style="color:#616161;font-size: 12px;" id="light-circle-16">circle</span>  <span id="output-16"></span></p>
+               <p><b>Tensão de Comando 24VDC:</b> <span class="material-icons" style="color:#616161;font-size: 12px;" id="light-circle-19">circle</span>  <span id="output-19"></span></p>
+               <p><b>Tensão da UPS/Comando 230V:</b> <span class="material-icons" style="color:#616161;font-size: 12px;" id="light-circle-20">circle</span>  <span id="output-20"></span></p>
+               <p><b>Sensor de Temp./Hum. :</b> <span class="material-icons" style="color:#616161;font-size: 12px;" id="light-circle-21">circle</span>  <span id="output-21"></span></p>
+               <p><b>Temperatura :</b> <span id="output-temp-21"  style="display: inline-block;"> 2ºC </span> <span id="output-temp-21-unid"></span></p>
+               <p><b>Humidade :</b> <span id="output-hum-21"  style="display: inline-block;"> 2ºF </span> <span id="output-hum-21-unid"></span></p>
+               <p><b>Iluminação:</b> <span class="material-icons" style="color:#616161;font-size: 12px;" id="light-circle-17-1">circle</span>  <span id="output-17-1"></span></p>
+               <p><b>Porta:</b> <span class="material-icons" style="color:#616161;font-size: 12px;" id="light-circle-17">circle</span>  <span id="output-17"></span></p>
+               <p><b>Ventilador:</b> N/A</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+</body>
+</html>

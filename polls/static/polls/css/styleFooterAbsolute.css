@@ -1,0 +1,45 @@
+@media only screen and (min-width : 1025px) {
+    footer {
+        padding-left: 0;
+        display:block;
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        height: auto;
+        width: 100%;
+    }
+
+}
+
+
+@media only screen and (max-width : 1025px) {
+    footer {
+        padding-left: 0;
+        display:block;
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        height: auto;
+        width: 100%;
+    }
+    .gauge{
+    max-width: 150px;
+}
+
+
+}
+
+.page-footer {
+    padding-top: 10px ;
+    color: #fff;
+    background-color: #fff;
+}
+
+.white-text {
+    color: #0e0e0e !important;
+}
+
+.page-footer .footer-copyright {
+    color: rgb(20 20 20 / 80%);
+}
+

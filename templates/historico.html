@@ -1,0 +1,304 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge,chrome=1">
+    <title>Histórico</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.2/css/all.css" integrity="sha384-fnmOCqbTlWIlj8LyTjo7mOUStjsKC4pOpQbqyi7RrhN7udi9RwhKkMHpvLbHG9Sr" crossorigin="anonymous">
+
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+        <!-- Compiled and minified JavaScript -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+
+    <link rel="shortcut icon" type="image/x-icon" href="{% static 'favicon.ico' %}">
+
+    <link rel="stylesheet" href="{% static "polls/css/style.css" %}">
+</head>
+    {% include 'nav.html' %}
+
+        {% block content1 %}
+
+    {% endblock %}
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+
+	var elems = document.querySelectorAll('.sidenav');
+	M.Sidenav.init(elems);
+
+    var elems = document.querySelectorAll('.collapsible.popout');
+    var instances = M.Collapsible.init(elems);
+
+	});
+</script>
+<body>
+
+    <div class="container">
+          <ul class="collapsible popout">
+            <li>
+              <div class="collapsible-header"><i class="fas fa-snowflake" style="color:#66bb6a;"></i>UTA</div>
+              <div class="collapsible-body">
+                  <table class="striped" style="color:black;">
+                    <thead>
+                      <tr>
+                          <th>Botão</th>
+                          <th>Data ultimo ON</th>
+                          <th>Data ultimo OFF</th>
+                          <th>Total de manobras</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                          <td><i class="fas fa-power-off" style="color:#66bb6a;"></i> Manual</td>
+                          <td><span class="material-icons" style="color:#66bb6a; font-size:18px;" >circle</span> Ligado - {{lastDatabtnMan39ON}}</td>
+                          <td><span class="material-icons" style="color:#FF0000; font-size:18px;" >circle</span> Desligado - {{lastDatabtnMan39OFF}} </td>
+                          <td>{{ totalbtnMan39 }}</td>
+                      </tr>
+
+                      <tr>
+                          <td><i class="fas fa-clock" style="color:#66bb6a;"></i> Automático</td>
+                          <td><span class="material-icons" style="color:#66bb6a; font-size:18px;" >circle</span> Ligado - {{lastDatabtnAut39ON}}</td>
+                          <td><span class="material-icons" style="color:#FF0000; font-size:18px;" >circle</span> Desligado - {{lastDatabtnAut39OFF}} </td>
+                          <td>{{ totalbtnAut39 }}</td>
+                      </tr>
+
+                    </tbody>
+                  </table>
+                  <br>
+
+                  <table class="striped" style="color:black;">
+                    <thead>
+                      <tr>
+                          <th>Contator</th>
+                          <th>Data Ultimo ON</th>
+                          <th>Data Ultimo OFF</th>
+                          <th>Total De Manobras</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                          <td><i class="fas fa-power-off" style="color:#66bb6a;"></i> Contator</td>
+                          <td><span class="material-icons" style="color:#66bb6a; font-size:18px;" >circle</span> Ligado - {{lastDatabtnOut39_ON}}</td>
+                          <td><span class="material-icons" style="color:#FF0000; font-size:18px;" >circle</span> Desligado - {{lastDatabtnOut39_OFF}} </td>
+                          <td>{{ totalsaida39 }}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+
+                  <br>
+                  <table class="striped" style="color:black;">
+                    <thead>
+                      <tr>
+                          <th>Avarias</th>
+                          <th>Data Ultima Avaria</th>
+                          <th>Total de Avarias</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                          <td rowspan="2"><span class="material-icons" style="color:#FF0000; font-size:18px;" >circle</span> Disparo proteção</td>
+                          <td><span class="material-icons" style="color:#66bb6a; font-size:18px;" >circle</span> Ligado - {{lastStatusAvaria7_ON}}</td>
+                          <td rowspan="2">{{ totalAvaria7 }}</td>
+                      </tr>
+                      <tr>
+                          <td><span class="material-icons" style="color:#FF0000; font-size:18px;" >circle</span> Desligado - {{lastStatusAvaria7_OFF}}</td>
+                      </tr>
+
+                      <tr>
+                          <td rowspan="2"><span class="material-icons" style="color:#eed901; font-size:18px;" >circle</span> Pressostato</td>
+                          <td><span class="material-icons" style="color:#66bb6a; font-size:18px;" >circle</span> Ligado - {{lastStatus6_ON}}</td>
+                          <td rowspan="2">{{ totalAvaria6 }}</td>
+                      </tr>
+                      <tr>
+                          <td><span class="material-icons" style="color:#FF0000; font-size:18px;" >circle</span> Desligado - {{lastStatus6_OFF}}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <br>
+
+                  <table class="striped" style="color:black;">
+                    <thead>
+                      <tr>
+                          <th><i class="fas fa-weight" style="color:#8bc34a;"></i> Consumo De Energia Ultima 24H</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                          <td>Total corrente I1</td>
+                          <td>
+                              {% if totalcorrenteUTAI1.TotacorrenteI1 %}
+                                  {{totalcorrenteUTAI1.TotacorrenteI1|floatformat:2}} Amp
+                              {% else %}
+                                0 Amp
+                              {% endif %}
+                          </td>
+                          <td>Total corrente I2</td>
+                          <td>
+                              {% if totalcorrenteUTAI2.TotacorrenteI2 %}
+                                  {{totalcorrenteUTAI2.TotacorrenteI2|floatformat:2}} Amp
+                              {% else %}
+                                0 Amp
+                              {% endif %}
+                          </td>
+                          <td>Total corrente I3</td>
+                          <td>
+                              {% if totalcorrenteUTAI3.TotacorrenteI3 %}
+                                  {{totalcorrenteUTAI3.TotacorrenteI3|floatformat:2}} Amp
+                              {% else %}
+                                0 Amp
+                              {% endif %}
+                          </td>
+                      </tr>
+                      <tr>
+                          <td>Consumo</td>
+                          <td>{{totalConsumer|floatformat:3}} kWh</td>
+                      </tr>
+
+                    </tbody>
+                  </table>
+
+              </div>
+            </li>
+            <li>
+              <div class="collapsible-header"><i class="fas fa-snowflake" style="color:#66bb6a;"></i>Unidade Exterior 1</div>
+              <div class="collapsible-body">
+                   <table class="striped" style="color:black;">
+                    <thead>
+                      <tr>
+                          <th>Botão</th>
+                          <th>Data ultimo ON</th>
+                          <th>Data ultimo OFF</th>
+                          <th>Total de manobras</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                          <td><i class="fas fa-power-off" style="color:#66bb6a;"></i> Manual</td>
+                          <td><span class="material-icons" style="color:#66bb6a; font-size:18px;" >circle</span> Ligado - {{lastDatabtnMan33ON}}</td>
+                          <td><span class="material-icons" style="color:#FF0000; font-size:18px;" >circle</span> Desligado - {{lastDatabtnMan33OFF}} </td>
+                          <td>{{ totalbtnMan33 }}</td>
+                      </tr>
+
+                      <tr>
+                          <td><i class="fas fa-clock" style="color:#66bb6a;"></i> Automático</td>
+                          <td><span class="material-icons" style="color:#66bb6a; font-size:18px;" >circle</span> Ligado - {{lastDatabtnAut33ON}}</td>
+                          <td><span class="material-icons" style="color:#FF0000; font-size:18px;" >circle</span> Desligado - {{lastDatabtnAut33OFF}} </td>
+                          <td>{{ totalbtnAut33 }}</td>
+                      </tr>
+
+                    </tbody>
+                  </table>
+                  <br>
+
+                  <table class="striped" style="color:black;">
+                    <thead>
+                      <tr>
+                          <th>Contator</th>
+                          <th>Data ultimo ON</th>
+                          <th>Data ultimo OFF</th>
+                          <th>Total de manobras</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                          <td><i class="fas fa-power-off" style="color:#66bb6a;"></i> Contator</td>
+                          <td><span class="material-icons" style="color:#66bb6a; font-size:18px;" >circle</span> Ligado - {{lastDatabtnOut33_ON}}</td>
+                          <td><span class="material-icons" style="color:#FF0000; font-size:18px;" >circle</span> Desligado - {{lastDatabtnOut33_OFF}} </td>
+                          <td>{{ totalsaida33 }}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+
+                  <br>
+                  <table class="striped" style="color:black;">
+                    <thead>
+                      <tr>
+                          <th>Avarias</th>
+                          <th>Data Ultima Avaria</th>
+                          <th>Total de Avarias</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                          <td rowspan="2"><span class="material-icons" style="color:#FF0000; font-size:18px;" >circle</span> Disparo proteção</td>
+                          <td><span class="material-icons" style="color:#66bb6a; font-size:18px;" >circle</span> Ligado - {{lastStatusAvaria8_ON}}</td>
+                          <td rowspan="2">{{ totalAvaria8 }}</td>
+                      </tr>
+                      <tr>
+                          <td><span class="material-icons" style="color:#FF0000; font-size:18px;" >circle</span> Desligado - {{lastStatusAvaria8_OFF}}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <br>
+
+                  <table class="striped" style="color:black;">
+                    <thead>
+                      <tr>
+                          <th>Sensor Ultima 24H</th>
+                          <th>Total</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                          <td>Porta</td>
+                          <td>
+                              {% if sensorPorta9_24H %}
+                                  {{sensorPorta9_24H}}
+                              {% else %}
+                                0
+                              {% endif %}
+                          </td>
+
+                      </tr>
+                      <tr>
+                          <td>Janela</td>
+                      <td>
+                          {% if sensorjanela13_24H %}
+                            {{sensorjanela13_24H}}
+                          {% else %}
+                            0
+                          {% endif %}
+                      </td>
+                      </tr>
+
+                    </tbody>
+                  </table>
+                  <br>
+
+              <table class="striped" style="color:black;">
+                    <thead>
+                      <tr>
+                          <th><i class="fas fa-weight" style="color:#8bc34a;"></i> Consumo De Energia Ultima 24H</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                          <td>Total corrente I1</td>
+                          <td>
+                              {% if totalcorrenteUTAI1.TotacorrenteI1 %}
+                                  {{totalcorrenteUTAI1.TotacorrenteI1|floatformat:2}} Amp
+                              {% else %}
+                                0 Amp
+                              {% endif %}
+                          </td>
+
+                      </tr>
+                      <tr>
+                          <td>Consumo</td>
+                          <td>{{totalConsumer|floatformat:3}} kWh</td>
+                      </tr>
+
+                    </tbody>
+                  </table>
+
+              </div>
+            </li>
+          </ul>
+    </div>
+
+
+</body>
+</html>

@@ -1,0 +1,241 @@
+{% load i18n %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge,chrome=1">
+    <title>Quadro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.2/css/all.css" integrity="sha384-fnmOCqbTlWIlj8LyTjo7mOUStjsKC4pOpQbqyi7RrhN7udi9RwhKkMHpvLbHG9Sr" crossorigin="anonymous">
+
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <!-- Compiled and minified JavaScript -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+
+    <link rel="shortcut icon" type="image/x-icon" href="{% static 'favicon.ico' %}">
+
+    <link rel="stylesheet" href="{% static "polls/css/style.css" %}">
+
+    <link rel="stylesheet" href="{% static "polls/css/gauge.css" %}">
+
+        <!--API MQTT --->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/paho-mqtt/1.0.1/mqttws31.js" type="text/javascript"></script>
+    <script type="text/javascript" src="{% static "polls/js/mqttQuadro.js" %}"></script>
+
+    <!--API WEBSOCKET --->
+    <script type="text/javascript" src="{% static "polls/js/socketQE.js" %}"></script>
+
+
+    <style>
+        #loading36{
+        <!-- webkit-animation: rotation infinite linear; -->
+        animation-play-state: paused;
+        }
+
+        @-webkit-keyframes rotationStart {
+            from{
+                transform:rotate(0deg);
+            } to {
+                transform:rotate(359deg);
+            }
+        }
+
+        @-webkit-keyframes rotationStop {{% blocktrans %}
+                animation-play-state: paused;{% endblocktrans %}
+        }
+    </style>
+
+</head>
+    {% include 'nav.html' %}
+
+        {% block content1 %}
+
+    {% endblock %}
+<body>
+
+
+    <div class="container">
+        <div class="row" >
+            <div class="col s9 m9 l9">
+              <div class="card grey lighten-3" style="border-radius:10px;">
+                <div class="card-content black-text">
+                  <span class="card-title"><span class="material-icons " style="color:#8bc34a;">flash_on</span> Quadro</span>
+                    <table class="centered">
+                    <tbody>
+                      <tr style="border-bottom: 1px solid rgba(0,0,0,0);">
+                          <td colspan="2">
+                              <span class="material-icons" style="color:#616161;font-size: 12px;" id="light-circle-21">circle</span>  <span id="output-21"></span>
+                          </td>
+                          <td>
+                              <span class="material-icons" style="color:#616161;font-size: 12px;" id="light-circle-36">circle</span>  <span id="output-36"></span>
+                          </td>
+                      </tr>
+                      <tr style="border-bottom: 1px solid rgba(0,0,0,0);">
+                        <td>
+                            <div class="gauge">
+                                <div class="gauge__body">
+                                    <div class="gauge__fill"></div>
+                                    <div class="gauge__cover"><span id="output-temp-21"  style="display: inline-block;"> 2ºC </span> <span id="output-temp-21-unid"></span></div>
+                                </div>
+                            <h6><span class="material-icons " style="color:#616161;" style="color:#8bc34a;font-size: 12px;" id="thermostat-21">thermostat</span>Temperatura</h6> </span>
+                            </div>
+                        </td>
+
+                        <td>
+                            <div class="gaugeHum">
+                                <div class="gauge__body">
+                                    <div class="gauge__fill"></div>
+                                    <div class="gauge__cover"><span id="output-hum-21"  style="display: inline-block;"> 2ºF </span> <span id="output-hum-21-unid"></span></div>
+                                </div>
+                            <h6><span class="material-icons " style="color:#616161;" id="water_drop-21">water_drop</span> Humidade</h6></span>
+                            </div>
+                        </td>
+
+                        <td>
+                            <div class="center">
+                                <div class="center">
+                                <img id="loading36"  src="{% static 'polls/images/img_536784.png' %}" alt="Ventialdor QE" width="{{ 100}}" height="{{ 100 }}" >
+                                    <div class="card-action">
+                                        <button class="waves-effect waves-light btn-small" id="btnMan36" onclick="functionMan36();" style=" margin: 3px 5px; border-radius:5px; width: 110px;">
+                                            <i class="fas fa-power-off"></i>
+                                             Man.<sup id="manName36">Off</sup>
+                                        </button>
+                                        <button class="waves-effect waves-light btn-small" id="btnAut36" onclick="functionAut36();" style=" margin: 3px 5px; border-radius:5px; width: 110px;">
+
+                                            <i class="fas fa-temperature-low"></i>
+                                            Aut.<sup id="manNameAut36">Off</sup>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div class="col s3 m3 l3">
+              <div class="card grey lighten-3" style="border-radius:10px; height:350px">
+                <div class="card-content black-text">
+                  <span class="card-title"><span class="material-icons " style="color:#8bc34a;">memory</span> Módulo Remoto</span>
+                    <table class="striped">
+                        <tbody>
+                          <tr>
+                            <td>
+                                <div class="gaugeESP32">
+                                    <div class="gauge__body">
+                                        <div class="gauge__fill"></div>
+                                        <div class="gauge__cover"><span id="output-temp-esp32"  style="display: inline-block;"> 2ºC </span> <span id="output-temp-esp32-unid"></span></div>
+                                    </div>
+                                <h6><span class="material-icons " style="color:#616161;"id="thermostat-esp">thermostat</span> Temperatura</h6></span>
+                                </div>
+                            </td>
+                          </tr>
+                        </tbody>
+                  </table>
+                  Módulo Remoto: <span class="material-icons" style="color:#616161;font-size: 12px;" id="light-circle-esp">circle</span>  <span id="output-esp"></span>
+
+                </div>
+              </div>
+            </div>
+
+
+
+
+        </div>
+
+
+            <script>
+                const gaugeElement = document.querySelector(".gauge");
+                function setGaugeValue(gauge, value){
+                    if(value < 0 || value > 1){
+                        return;
+                    }
+                    gauge.querySelector(".gauge__fill").style.transform = `rotate(${value/2}turn)`;
+                    //gauge.querySelector(".gauge__fill__hum21").style.transform = `rotate(${value/2}turn)`;
+                   /// gauge.querySelector(".gauge__cover").textContent = `${Math.round(value * 100)} ºC`;
+                }
+               // setGaugeValue(gaugeElement, 0.95);
+
+                const gaugeElementHum21 = document.querySelector(".gaugeHum");
+                function setGaugeValueHum21(gaugeHum, valueHum){
+                    if(valueHum < 0 || valueHum > 1){
+                        return;
+                    }
+                    gaugeHum.querySelector(".gauge__fill").style.transform = `rotate(${valueHum/2}turn)`;
+                }
+
+                const gaugeElementESP32 = document.querySelector(".gaugeESP32");
+                function setGaugeValueESP32(gaugeESP32, valueESP32){
+                    if(valueESP32 < 0 || valueESP32 > 1){
+                        return;
+                    }
+                    gaugeESP32.querySelector(".gauge__fill").style.transform = `rotate(${valueESP32/2}turn)`;
+                }
+            </script>
+
+
+
+        <div class="col s12 m12 l12">
+		  <div class="card grey lighten-3" style="border-radius:10px;">
+			<div class="card-content black-text">
+			  <span class="card-title"><span class="material-icons " style="color:#8bc34a;">flash_on</span> Quadro</span>
+                <table class="striped">
+
+                    <tbody>
+                      <tr>
+                        <td><span class="material-icons " style="color:#616161;" id="tungsten-14">tungsten</span> Sinalização Fase L1</td>
+                        <td><span class="material-icons" style="color:#616161;font-size: 12px;" id="light-circle-14">circle</span>  <span id="output-14"></span></td>
+                      </tr>
+                      <tr>
+                        <td><span class="material-icons " style="color:#616161;" id="tungsten-15">tungsten</span> Sinalização Fase L2</td>
+                        <td><span class="material-icons" style="color:#616161;font-size: 12px;" id="light-circle-15">circle</span>  <span id="output-15"></span></td>
+                      </tr>
+                      <tr>
+                        <td><span class="material-icons " style="color:#616161;" id="tungsten-16">tungsten</span> Sinalização Fase L3</td>
+                        <td><span class="material-icons" style="color:#616161;font-size: 12px;" id="light-circle-16">circle</span>  <span id="output-16"></span></td>
+                      </tr>
+                      <tr>
+                        <td><span class="material-icons " style="color:#616161;" id="bolt-19">bolt</span> Tensão de Comando 24VDC:</td>
+                        <td><span class="material-icons" style="color:#616161;font-size: 12px;" id="light-circle-19">circle</span>  <span id="output-19"></span></td>
+                      </tr>
+                      <tr>
+                        <td><span class="material-icons " style="color:#616161;" id="bolt-20">bolt</span> Tensão da UPS/Comando 230V:</td>
+                        <td><span class="material-icons" style="color:#616161;font-size: 12px;" id="light-circle-20">circle</span>  <span id="output-20"></span></td>
+                      </tr>
+                      <tr>
+                        <td><span class="material-icons " style="color:#616161;" id="tungsten-17-1">tungsten</span> Iluminação:</td>
+                        <td><span class="material-icons" style="color:#616161;font-size: 12px;" id="light-circle-17-1">circle</span>  <span id="output-17-1"></span></td>
+                      </tr>
+                      <tr>
+                        <td><span class="material-icons " style="color:#616161;" id="tungsten-17">meeting_room</span> Porta:</td>
+                        <td><span class="material-icons" style="color:#616161;font-size: 12px;" id="light-circle-17">circle</span>  <span id="output-17"></span></td>
+                      </tr>
+                    <tr>
+                        <td><i class="fas fa-network-wired" style="color:#616161;" id="network-mqtt"></i> Server MQTT:</td>
+                        <td><span class="material-icons" style="color:#616161;font-size: 12px;" id="light-circle-mqtt">circle</span>  <span id="output-mqtt"></span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+
+			</div>
+		  </div>
+		</div>
+
+    </div>
+
+
+
+    {% include 'footer.html' %}
+
+        {% block content2 %}
+
+    {% endblock %}
+</body>
+</html>
