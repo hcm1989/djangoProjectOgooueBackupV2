@@ -65,7 +65,7 @@ The full system architecture, hardware description, prototype photos and academi
 
 - This code runs on the Raspberry Pi central unit of the prototype.
 - Configuration (MQTT broker, certificates, database) should be managed via environment variables or local settings — never commit secrets.
-- The interface was originally developed with Portuguese labels for the thesis prototype; the core logic is independent of the language.
+- The user interface was originally developed with Portuguese labels for the thesis prototype. The application logic is language-independent.
 
 ---
 
