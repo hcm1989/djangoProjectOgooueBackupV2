@@ -55,11 +55,13 @@ It is the software component of the prototype documented in the main repository:
 └── polls/static/                 # CSS, JS and images
 ```
 
-## Related Repository
+## Related Repositories
 
-The full system architecture, hardware description, prototype photos and academic context are available in:
+- Full system overview, architecture and prototype photos:  
+  **[Smart-HVAC-Energy-Management](https://github.com/hcm1989/Smart-HVAC-Energy-Management)**
 
-**[https://github.com/hcm1989/Smart-HVAC-Energy-Management](https://github.com/hcm1989/Smart-HVAC-Energy-Management)**
+- ESP32-S2 remote module firmware:  
+  **[ogooue_esp32_mqtt](https://github.com/hcm1989/ogooue_esp32_mqtt/tree/master)**
 
 ## Notes
 
